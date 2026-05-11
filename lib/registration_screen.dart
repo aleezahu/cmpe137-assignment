@@ -65,11 +65,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     );
   }
 
- void _submitForm() {
+void _submitForm() async {
   if (_formKey.currentState!.validate()) {
     final model = ScopedModel.of<AppModel>(context);
 
-    model.addCourse(
+    await model.addCourse(
       Course(
         name: _courseNameController.text,
         code: _courseCodeController.text,

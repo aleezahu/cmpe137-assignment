@@ -8,10 +8,15 @@ import 'registration_screen.dart';
 import 'app_model.dart';
 import 'home_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final model = AppModel();
+  await model.loadCourses(); // 👈 THIS LINE IS CRITICAL
+
   runApp(
     ScopedModel<AppModel>(
-      model: AppModel(),
+      model: model,
       child: const StudentApp(),
     ),
   );
