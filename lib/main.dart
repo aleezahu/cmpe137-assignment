@@ -8,11 +8,19 @@ import 'registration_screen.dart';
 import 'app_model.dart';
 import 'home_screen.dart';
 
+import 'dart:io';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  }
+
   final model = AppModel();
-  await model.loadCourses(); // 👈 THIS LINE IS CRITICAL
+  await model.loadCourses();
 
   runApp(
     ScopedModel<AppModel>(
