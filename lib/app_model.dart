@@ -1,6 +1,6 @@
 import 'package:scoped_model/scoped_model.dart';
 import 'student.dart';
-import 'db/database_worker.dart';
+import 'database_worker.dart';
 
 class Course {
   final int? id;

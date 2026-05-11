@@ -1,26 +1,27 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:scoped_model/scoped_model.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'student.dart';
 import 'registration_screen.dart';
 import 'app_model.dart';
 import 'home_screen.dart';
 
-import 'dart:io';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // ✅ REQUIRED for SQLite on Windows/macOS/Linux
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   }
 
   final model = AppModel();
-  await model.loadCourses();
+  await model.loadCourses(); // load saved data
 
   runApp(
     ScopedModel<AppModel>(
